@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tecnologia 2n ESO · L'Energia i l'Electricitat</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Animacions suaus */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    }
+    .glow-amber {
+      animation: pulseGlow 2.5s infinite;
+    }
+    .tab-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .tab-scroll::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 999px;
+    }
+    .tab-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BARRA SUPERIOR FIXA -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800 no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Identitat i Títol -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-extrabold shadow-md">
+          <i data-lucide="zap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Institut Pere Vives · 2n ESO</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+            Tecnologia · L'Energia i l'Electricitat
+          </h1>
+        </div>
+      </div>
+
+      <!-- Marcador de Puntuació Global -->
+      <div class="flex items-center gap-3 sm:gap-5 bg-slate-800/90 px-4 py-2 rounded-2xl border border-slate-700">
+        <div class="text-right">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Puntuació Global</div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="header-score" class="text-xl font-extrabold text-amber-400 font-mono-tech">0</span>
+            <span class="text-xs text-slate-400 font-mono-tech">/ <span id="header-max-score">330</span> pts</span>
+          </div>
+        </div>
+        <div class="h-8 w-px bg-slate-700"></div>
+        <div class="flex flex-col items-center">
+          <span id="header-percent" class="text-sm font-bold text-emerald-400 font-mono-tech">0%</span>
+          <div class="w-16 sm:w-24 h-2 bg-slate-700 rounded-full overflow-hidden mt-1">
+            <div id="header-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+        <button onclick="openResetModal()" title="Reiniciar progrés" class="ml-1 p-2 rounded-xl bg-slate-700 hover:bg-rose-600/90 text-slate-200 hover:text-white transition-colors flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Reiniciar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓ PER BLOCS -->
+    <nav class="bg-slate-800/70 border-t border-slate-700/80">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto tab-scroll" id="nav-tabs">
+        <!-- Generat dinàmicament per JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+    <!-- Banner d'orientacions -->
+    <div id="intro-banner" class="mb-6 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 rounded-2xl p-5 text-white shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
+      <div class="flex items-start gap-3.5">
+        <div class="p-2.5 bg-white/15 rounded-xl backdrop-blur-sm shrink-0 mt-0.5">
+          <i data-lucide="graduation-cap" class="w-6 h-6 text-amber-300"></i>
+        </div>
+        <div>
+          <h2 class="font-bold text-lg">Entrenament interactiu · Tema 2: Generació d'energia elèctrica</h2>
+          <p class="text-sm text-blue-100 mt-0.5">
+            Practica els 5 blocs del temari amb simuladors, preguntes tipus test (+10 pts) i preguntes obertes (+20 pts) avaluades amb el vocabulari tècnic clau del solucionari.
+          </p>
+        </div>
+      </div>
+      <button onclick="switchTab('resum')" class="shrink-0 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-xl shadow transition flex items-center gap-2">
+        <i data-lucide="award" class="w-4 h-4"></i>
+        Veure Resultats
+      </button>
+    </div>
+
+    <!-- CONTENIDORS DELS BLOCS -->
+    <div id="view-container"></div>
+
+  </main>
+
+  <!-- PEU DE PÀGINA -->
+  <footer class="bg-slate-900 text-slate-400 py-5 px-4 text-center text-xs border-t border-slate-800 no-print">
+    <p>Material de repàs interactiu · Departament de Tecnologia · Institut Pere Vives (2n d'ESO · Curs 2025-2026)</p>
+  </footer>
+
+  <!-- MODAL DE CONFIRMACIÓ PER REINICIAR -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 text-rose-600 mb-3">
+        <div class="p-2.5 bg-rose-100 rounded-xl">
+          <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900">Reiniciar tot el progrés?</h3>
+      </div>
+      <p class="text-sm text-slate-600 mb-6">
+        S'esborraran totes les teves respostes, la puntuació acumulada i els exercicis completats dels 5 blocs per tornar a començar com un examen nou.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100">
+          Cancel·lar
+        </button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow">
+          Sí, reiniciar ara
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÒGICA DE L'APLICACIÓ -->
+  <script>
+    // =========================================================================
+    // 1. DADES DEL TEMARI I EXERCICIS (INSTITUT PERE VIVES - 2n ESO)
+    // =========================================================================
+    const TABS = [
+      { id: 'bloc1', short: 'Bloc 1', title: 'Fonaments i Transformacions', icon: 'flame', maxPts: 100 },
+      { id: 'bloc2', short: 'Bloc 2', title: 'Cinètica, Potencial i Skater', icon: 'activity', maxPts: 50 },
+      { id: 'bloc3', short: 'Bloc 3', title: 'Cadena del Sistema Elèctric', icon: 'network', maxPts: 70 },
+      { id: 'bloc4', short: 'Bloc 4', title: 'Centrals Elèctriques i Entorn', icon: 'factory', maxPts: 70 },
+      { id: 'bloc5', short: 'Bloc 5', title: 'Dades i Pensament Crític', icon: 'bar-chart-3', maxPts: 40 },
+      { id: 'resum', short: 'Resultats', title: 'Certificat i Nota Final', icon: 'award', maxPts: 0 }
+    ];
+
+    // Preguntes Tipus Test per Bloc (+10 punts cadascuna)
+    const QUIZ_DATA = {
+      bloc1: [
+        {
+          id: 'b1_q1',
+          question: '1. Quina va ser la primera revolució energètica de la humanitat?',
+          options: [
+            'La invenció de la màquina de vapor al segle XIX.',
+            'El descobriment i domini del foc (calor), després d’aprofitar l’energia muscular, animals, Sol i vent.',
+            'La construcció dels primers molins hidràulics.',
+            'El descobriment de l’electricitat i l’alternador.'
+          ],
+          correct: 1,
+          explanation: 'Inicialment els pobles primitius feien servir l’energia muscular, animals, el Sol i el vent; el descobriment i domini del foc (calor) va representar la primera revolució energètica.'
+        },
+        {
+          id: 'b1_q2',
+          question: '2. Quines són les tres fonts naturals tradicionals que al segle XIX (Revolució Industrial) es van combinar per generar vapor d’aigua?',
+          options: [
+            'El carbó, el petroli i l’urani.',
+            'El Sol, el vent i les marees.',
+            'El foc, l’aigua i el vent (combinació de foc i aigua per obtenir vapor).',
+            'L’electricitat, el gas natural i la biomassa.'
+          ],
+          correct: 2,
+          explanation: 'Les tres fonts naturals tradicionals són el foc, l’aigua i el vent. Al segle XIX es van combinar el foc i l’aigua per generar vapor d’aigua per a les indústries.'
+        },
+        {
+          id: 'b1_q3',
+          question: '3. Quina és la unitat de mesura de l’energia al Sistema Internacional (SI)?',
+          options: [
+            'La caloria (cal) o kilocaloria (kcal).',
+            'El Watt (W).',
+            'El kilowatt-hora (kWh).',
+            'El Joule (símbol: J).'
+          ],
+          correct: 3,
+          explanation: 'Al Sistema Internacional (SI) l’energia es mesura en Joules (J). La caloria s’usa sovint en aliments i el kWh a les factures elèctriques.'
+        },
+        {
+          id: 'b1_q4',
+          question: '4. Sabent que només existeixen l’energia cinètica i la potencial com a energies primàries, què és a escala microscòpica l’energia tèrmica?',
+          options: [
+            'L’energia potencial emmagatzemada dins del nucli dels àtoms.',
+            'L’energia cinètica de vibració i moviment desordenat dels àtoms i molècules d’un cos.',
+            'L’energia potencial dels enllaços químics entre molècules.',
+            'Un fluid invisible que passa dels cossos freds als calents.'
+          ],
+          correct: 1,
+          explanation: 'A escala microscòpica, l’energia tèrmica és l’energia cinètica de vibració i moviment desordenat dels àtoms i molècules: com més ràpid es mouen, més temperatura té el cos.'
+        }
+      ],
+      bloc2: [
+        {
+          id: 'b2_q1',
+          question: '1. [Cas A · Pista SENSE fricció] La patinadora surt des del repòs a 4 m d’alçada. Arribarà a l’últim obstacle situat a 7 m d’alçada?',
+          options: [
+            'Sí, perquè tota la seva energia potencial es convertirà en energia cinètica i pujarà fins als 7 m.',
+            'No, perquè la seva energia potencial es convertirà en energia tèrmica per culpa del fregament.',
+            'No, perquè no té prou energia potencial inicial per arribar a aquella alçada (només pujarà fins als 4 m).',
+            'Sí, si augmentem la massa de la patinadora.'
+          ],
+          correct: 2,
+          explanation: 'Com que no hi ha fricció, l’energia mecànica total es conserva (E. tèrmica = 0). Sortint des de 4 m només té energia per tornar a pujar fins als 4 m, mai fins als 7 m.'
+        },
+        {
+          id: 'b2_q2',
+          question: '2. Quan la patinadora (sense fricció) passa pel punt més baix de la pista (0 m), com són la seva energia potencial i cinètica?',
+          options: [
+            'Energia potencial màxima i energia cinètica 0.',
+            'Energia potencial mínima (0) i energia cinètica màxima (és el punt on va més ràpid).',
+            'Totes dues valen 0.',
+            'Energia potencial igual a l’energia tèrmica.'
+          ],
+          correct: 1,
+          explanation: 'A 0 m d’alçada l’energia potencial és mínima (0) perquè no hi ha alçada, i tota l’energia inicial s’ha transformat en energia cinètica màxima (velocitat màxima).'
+        },
+        {
+          id: 'b2_q3',
+          question: '3. Com afecta augmentar la massa del patinador a l’alçada màxima o velocitat a la qual pot arribar (sense fricció)?',
+          options: [
+            'Com més massa té, més amunt arriba perquè té més energia.',
+            'Com més massa té, menys puja perquè pesa massa.',
+            'La massa no afecta el desplaçament, l’alçada ni la velocitat: té més energia per moure’s, però també més «motxilla» (inèrcia) que frena el moviment.',
+            'Només afecta si la pista és de baixada.'
+          ],
+          correct: 2,
+          explanation: 'Tenir més massa et dona més energia total, però també costa més de moure («et posa una motxilla»). Per tant, l’alçada màxima i la velocitat no depenen de la massa!'
+        }
+      ],
+      bloc3: [
+        {
+          id: 'b3_q1',
+          question: '1. A quina tensió (voltatge) arriba l’electricitat als endolls de les nostres cases, escoles i hospitals?',
+          options: [
+            '400.000 V',
+            '10.000 V',
+            '230 V',
+            '12 V'
+          ],
+          correct: 2,
+          explanation: 'A la fase de distribució i comercialització, els transformadors reductors baixen la tensió fins als 230 V perquè es pugui utilitzar amb seguretat a les llars.'
+        },
+        {
+          id: 'b3_q2',
+          question: '2. Què fa el transformador elevador situat just a la sortida d’una central elèctrica?',
+          options: [
+            'Baixa la tensió a 230 V i augmenta la intensitat.',
+            'Augmenta molt la tensió (fins a 400.000 V) i disminueix la intensitat de corrent.',
+            'Augmenta tant la tensió com la intensitat al màxim.',
+            'Converteix el corrent altern en corrent continu.'
+          ],
+          correct: 1,
+          explanation: 'El transformador elevador puja la tensió des de 10.000-26.000 V fins als 400.000 V i disminueix la intensitat (pocs electrons, però amb molta energia).'
+        },
+        {
+          id: 'b3_q3',
+          question: '3. Per què es transporta l’electricitat a molt alta tensió (400.000 V) i baixa intensitat a través de les torres elèctriques?',
+          options: [
+            'Perquè els electrons vagin més lents i no s’escapin del cable.',
+            'Perquè amb una intensitat baixa circulen menys electrons, es perd molta menys energia (en forma de calor) i es poden fer servir cables més prims i econòmics.',
+            'Per poder endollar directament les fàbriques a les torres d’alta tensió.',
+            'Per augmentar el pes dels cables de coure.'
+          ],
+          correct: 1,
+          explanation: 'Reduir la intensitat (nombre d’electrons que circulen) redueix les pèrdues d’energia durant el transport a llarga distància i permet usar cables més prims i barats.'
+        }
+      ],
+      bloc4: [
+        {
+          id: 'b4_q1',
+          question: '1. Quin fenomen físic (descobert per Faraday el 1831) permet que l’alternador transformi el moviment de la turbina en corrent elèctric?',
+          options: [
+            'L’efecte fotoelèctric.',
+            'La fissió nuclear.',
+            'La inducció electromagnètica (un imant girant al costat d’una bobina de coure mou els electrons).',
+            'La combustió interna.'
+          ],
+          correct: 2,
+          explanation: 'La inducció electromagnètica: quan la turbina fa girar un imant al costat d’un conductor (bobina de cable de coure), els electrons es mouen i es genera corrent elèctric.'
+        },
+        {
+          id: 'b4_q2',
+          question: '2. Quina d’aquestes centrals elèctriques NO necessita ni turbina ni alternador per generar electricitat?',
+          options: [
+            'La central nuclear.',
+            'La central tèrmica de cicle combinat.',
+            'La central solar fotovoltaica.',
+            'La central hidràulica.'
+          ],
+          correct: 2,
+          explanation: 'La central solar fotovoltaica no té cap peça mòbil: la llum del Sol impacta directament sobre les cel·les de silici i mou els electrons gràcies a l’efecte fotoelèctric.'
+        },
+        {
+          id: 'b4_q3',
+          question: '3. Centrals del nostre entorn: Quina font primària aprofita el Parc Eòlic de Rubió (a l’Anoia) i quina utilitza la Central d’Ascó (Ribera d’Ebre)?',
+          options: [
+            'Rubió: Aigua / Ascó: Gas natural.',
+            'Rubió: Vent / Ascó: Urani-235 (combustible nuclear).',
+            'Rubió: Radiació solar / Ascó: Carbó.',
+            'Rubió: Biomassa / Ascó: Geotèrmia.'
+          ],
+          correct: 1,
+          explanation: 'El Parc de Rubió (Anoia) és un parc eòlic que aprofita el vent, mentre que la Central d’Ascó és una central nuclear que utilitza Urani-235.'
+        }
+      ],
+      bloc5: [
+        {
+          id: 'b5_q1',
+          question: '1. Observant la gràfica de generació elèctrica a Espanya (2021-2025), quines són les tres tecnologies principals l’any 2025?',
+          options: [
+            'Carbó, cicle combinat i hidràulica.',
+            'Eòlica, nuclear i solar fotovoltaica.',
+            'Solar tèrmica, biomassa i geotèrmica.',
+            'Nuclear, carbó i mareomotriu.'
+          ],
+          correct: 1,
+          explanation: 'L’any 2025 les tres franges més amples que aporten més electricitat a Espanya són l’eòlica (verd), la nuclear (blau fosc) i la solar fotovoltaica (taronja).'
+        },
+        {
+          id: 'b5_q2',
+          question: '2. Quina evolució ha seguit el carbó a Espanya entre els anys 2021 i 2025?',
+          options: [
+            'Ha crescut fins a superar el 20% de la generació.',
+            'S’ha mantingut sempre constant al 15%.',
+            'Ha disminuït progressivament fins a ser gairebé inexistent el 2025 pel tancament de les centrals tèrmiques de carbó.',
+            'Només s’utilitza quan fa molt de vent.'
+          ],
+          correct: 2,
+          explanation: 'El carbó (marró fosc) ha anat baixant any rere any fins a pràcticament desaparèixer el 2025 arran del tancament de les centrals tèrmiques de carbó.'
+        }
+      ]
+    };
+
+    // Preguntes Obertes amb avaluació per paraules clau tècniques (+20 punts cadascuna)
+    const OPEN_QUESTIONS = {
+      bloc1: [
+        {
+          id: 'b1_o1',
+          title: 'Pregunta oberta 1 · Concepte d’energia i primer principi de la termodinàmica',
+          prompt: 'Defineix què és l’energia com a magnitud física i explica què estableix el primer principi de la termodinàmica (llei de conservació de l’energia).',
+          hint: 'Pista: Pensa si es pot veure o tocar, com la percebem i què passa amb l’energia quan s’utilitza.',
+          keywords: [
+            { word: 'treball', label: 'treball' },
+            { word: 'efectes', label: 'efectes / manifestacions' },
+            { word: 'crea', label: 'no es crea' },
+            { word: 'destrueix', label: 'no es destrueix' },
+            { word: 'transforma', label: 'es transforma' }
+          ],
+          modelAnswer: 'L’<strong>energia</strong> és la capacitat que té un cos o sistema d’efectuar un <strong>treball</strong> (en forma de llum, calor, so, moviment, etc.). No es pot veure ni tocar, però la percebem pels seus <strong>efectes</strong>. El primer principi de la termodinàmica (llei de conservació de l’energia) estableix que l’energia <strong>no es crea ni es destrueix, sinó que es transforma</strong> d’una forma a una altra.'
+        },
+        {
+          id: 'b1_o2',
+          title: 'Pregunta oberta 2 · Energies primàries i escala microscòpica',
+          prompt: 'Explica la diferència entre energia cinètica i energia potencial, i justifica què és en realitat l’energia química a escala microscòpica.',
+          hint: 'Pista: Relaciona cinètica amb velocitat, potencial amb posició/alçada i química amb els àtoms i molècules.',
+          keywords: [
+            { word: 'moviment', label: 'moviment / velocitat' },
+            { word: 'posicio', label: 'posició / alçada' },
+            { word: 'enllacos', label: 'enllaços' },
+            { word: 'atoms', label: 'àtoms / molècules' }
+          ],
+          modelAnswer: 'L’<strong>energia cinètica</strong> és l’energia associada al <strong>moviment</strong> (velocitat) d’un cos, mentre que l’<strong>energia potencial</strong> és l’energia emmagatzemada a causa de la seva <strong>posició</strong> (per exemple, l’alçada). A escala microscòpica, l’<strong>energia química</strong> és en realitat <strong>energia potencial</strong> emmagatzemada en els <strong>enllaços</strong> entre <strong>àtoms</strong> dins de les molècules, que s’allibera quan aquests enllaços es trenquen o es reorganitzen.'
+        }
+      ],
+      bloc2: [
+        {
+          id: 'b2_o1',
+          title: 'Pregunta oberta 3 · Raonament del Simulador (Pista AMB fricció)',
+          prompt: 'En una pista AMB fricció, el patinador surt des dels 7 m i es va aturant a poc a poc fins quedar-se quiet a 0 m, però la barra d’Energia Total no baixa. Explica per què passa això i si es compleix la llei de conservació de l’energia.',
+          hint: 'Pista: En quina forma d’energia es transforma el fregament de les rodes amb la pista?',
+          keywords: [
+            { word: 'fregament', label: 'fregament / fricció' },
+            { word: 'termica', label: 'energia tèrmica' },
+            { word: 'calor', label: 'calor' },
+            { word: 'constant', label: 'constant / conserva' }
+          ],
+          modelAnswer: 'El <strong>fregament</strong> (fricció) entre les rodes i la pista transforma progressivament l’energia cinètica i potencial en <strong>energia tèrmica</strong> (<strong>calor</strong>), de manera que el patinador puja cada cop menys fins aturar-se a 0 m. La llei de conservació de l’energia es compleix perfectament perquè l’energia total no ha desaparegut i es manté <strong>constant</strong>: s’ha transformat íntegrament en energia tèrmica (escalfant lleugerament la pista, les rodes i l’aire).'
+        }
+      ],
+      bloc3: [
+        {
+          id: 'b3_o1',
+          title: 'Pregunta oberta 4 · El paper dels transformadors a la xarxa elèctrica',
+          prompt: 'Compara el paper del transformador elevador (a la sortida de la central) i el transformador reductor (prop de la ciutat) utilitzant els conceptes de tensió (voltatge) i intensitat (electrons).',
+          hint: 'Pista: Indica què puja i què baixa en cada transformador i quina quantitat d’electrons i energia hi ha.',
+          keywords: [
+            { word: 'elevador', label: 'elevador' },
+            { word: 'tensio', label: 'tensió / voltatge' },
+            { word: 'intensitat', label: 'intensitat' },
+            { word: 'reductor', label: 'reductor' },
+            { word: 'electrons', label: 'electrons' },
+            { word: '230', label: '230 V' }
+          ],
+          modelAnswer: 'El <strong>transformador elevador</strong> (a la sortida de la central) augmenta molt la <strong>tensió</strong> (fins a 400.000 V) i disminueix la <strong>intensitat</strong>: hi circulen pocs <strong>electrons</strong> però amb molta energia, cosa que redueix pèrdues i permet cables més prims. En canvi, el <strong>transformador reductor</strong> (a prop de la ciutat) baixa la tensió fins als <strong>230 V</strong> i augmenta la intensitat (molts electrons amb poca energia) perquè l’electricitat sigui segura als endolls de casa.'
+        }
+      ],
+      bloc4: [
+        {
+          id: 'b4_o1',
+          title: 'Pregunta oberta 5 · Funcionament de les centrals i funció de l’inversor',
+          prompt: 'Explica què tenen en comú les centrals nuclear, tèrmica convencional i hidràulica, i per què la central solar fotovoltaica necessita un inversor.',
+          hint: 'Pista: Pensa en les peces giratòries que generen electricitat i en el tipus de corrent (CC / CA) que surt de les plaques solars.',
+          keywords: [
+            { word: 'turbina', label: 'turbina' },
+            { word: 'alternador', label: 'alternador / generador' },
+            { word: 'induccio', label: 'inducció electromagnètica' },
+            { word: 'continu', label: 'corrent continu (CC)' },
+            { word: 'altern', label: 'corrent altern (CA)' },
+            { word: 'inversor', label: 'inversor' }
+          ],
+          modelAnswer: 'Les centrals nuclear, tèrmica i hidràulica tenen en comú un conjunt de <strong>turbina + alternador (generador)</strong>: un fluid en moviment (vapor o aigua) fa girar la turbina i aquesta mou l’alternador, que genera electricitat per <strong>inducció electromagnètica</strong>. En canvi, les plaques solars fotovoltaiques generen electricitat en <strong>corrent continu (CC)</strong> i necessiten un <strong>inversor</strong> per transformar-lo en <strong>corrent altern (CA)</strong>, que és el que fan servir els electrodomèstics i la xarxa.'
+        }
+      ],
+      bloc5: [
+        {
+          id: 'b5_o1',
+          title: 'Pregunta oberta 6 · Pensament crític sobre el mix elèctric (2021-2025)',
+          prompt: 'Analitza per què el cicle combinat (gas natural) varia tant d’un any a un altre (per exemple puja el 2022 i baixa el 2024) i per què ha crescut tant la solar fotovoltaica.',
+          hint: 'Pista: Pensa en la sequera i el paper de suport del gas, i en l’autoconsum i preu de les plaques solars.',
+          keywords: [
+            { word: 'suport', label: 'tecnologia de suport' },
+            { word: 'sequera', label: 'sequera / hidràulica' },
+            { word: 'plaques', label: 'plaques / parcs solars' },
+            { word: 'autoconsum', label: 'autoconsum' },
+            { word: 'abaratiment', label: 'abaratiment / preu' }
+          ],
+          modelAnswer: 'El cicle combinat (gas natural) varia molt perquè actua com a <strong>tecnologia de suport</strong>: quan hi ha <strong>sequera</strong> i baixa la producció hidràulica (com el 2022) o hi ha poc vent/sol, les centrals de gas compensen el que falta per garantir el subministrament. D’altra banda, la solar fotovoltaica ha crescut molt (del 8% al ~19%) per la instal·lació de nous parcs solars, les <strong>plaques</strong> d’<strong>autoconsum</strong> a les teulades i l’<strong>abaratiment</strong> d’aquesta tecnologia.'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. ESTAT GLOBAL DE L'APLICACIÓ
+    // =========================================================================
+    const DEFAULT_STATE = {
+      activeTab: 'bloc1',
+      quizAnswers: {},       // { b1_q1: selectedIdx }
+      openAnswers: {},       // { b1_o1: { text: '', score: 0, evaluated: false, matched: [] } }
+      b1Transformations: {}, // { idx: { init: '', final: '', checked: false } }
+      b1TransScore: 0,       // max 20 pts
+      b3Order: ['Distribució', 'Generació', 'Comercialització', 'Transport (o transmissió)'],
+      b3OrderScore: 0,       // max 20 pts
+      b3OrderChecked: false,
+      b4SelectedPlant: 'nuclear',
+      b4CompletedPlants: {}, // { nuclear: true, ... } max 20 pts (4 pts x 5 centrals o 20 pts en completar-ne 3+)
+      b4Score: 0
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('perevives_energia_2eso_v1');
+        if (saved) {
+          return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('No s’ha pogut carregar l’estat guardat:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('perevives_energia_2eso_v1', JSON.stringify(state));
+      } catch (e) {
+        console.warn('No s’ha pogut desar l’estat:', e);
+      }
+      updateHeaderScore();
+      renderNavTabs();
+    }
+
+    // Càlcul de puntuacions per bloc i global
+    function calculateScores() {
+      const scores = { bloc1: 0, bloc2: 0, bloc3: 0, bloc4: 0, bloc5: 0 };
+
+      // 1. Punts de Quiz (+10 per encert)
+      Object.keys(QUIZ_DATA).forEach(bloc => {
+        QUIZ_DATA[bloc].forEach(q => {
+          if (state.quizAnswers[q.id] === q.correct) {
+            scores[bloc] += 10;
+          }
+        });
+      });
+
+      // 2. Punts de Preguntes Obertes (fins a +20 per pregunta)
+      Object.keys(OPEN_QUESTIONS).forEach(bloc => {
+        OPEN_QUESTIONS[bloc].forEach(oq => {
+          const ans = state.openAnswers[oq.id];
+          if (ans && ans.evaluated) {
+            scores[bloc] += ans.score;
+          }
+        });
+      });
+
+      // 3. Punts d'Activitats Interactives específiques
+      scores.bloc1 += state.b1TransScore || 0; // max 20
+      scores.bloc3 += state.b3OrderScore || 0; // max 20
+      scores.bloc4 += state.b4Score || 0;      // max 20
+
+      const total = Object.values(scores).reduce((a, b) => a + b, 0);
+      const maxTotal = 330;
+      return { scores, total, maxTotal };
+    }
+
+    function updateHeaderScore() {
+      const { total, maxTotal } = calculateScores();
+      const pct = Math.round((total / maxTotal) * 100);
+      document.getElementById('header-score').textContent = total;
+      document.getElementById('header-max-score').textContent = maxTotal;
+      document.getElementById('header-percent').textContent = pct + '%';
+      document.getElementById('header-progress-bar').style.width = pct + '%';
+    }
+
+    // =========================================================================
+    // 3. NAVEGACIÓ I RENDERITZACIÓ GENERAL
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNavTabs() {
+      const container = document.getElementById('nav-tabs');
+      const { scores } = calculateScores();
+
+      container.innerHTML = TABS.map(tab => {
+        const isActive = state.activeTab === tab.id;
+        const pts = scores[tab.id] !== undefined ? scores[tab.id] : null;
+        const isComplete = pts !== null && pts === tab.maxPts;
+
+        return `
+          <button onclick="switchTab('${tab.id}')"
+            class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              isActive
+                ? 'bg-amber-400 text-slate-950 shadow-md'
+                : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'
+            }">
+            <i data-lucide="${tab.icon}" class="w-4 h-4 ${isActive ? 'text-slate-900' : 'text-amber-400'}"></i>
+            <span>${tab.short}</span>
+            ${pts !== null ? `
+              <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono-tech ${
+                isActive
+                  ? 'bg-slate-950/15 text-slate-950'
+                  : isComplete
+                    ? 'bg-emerald-500/20 text-emerald-300'
+                    : 'bg-slate-700 text-slate-300'
+              }">
+                ${pts}/${tab.maxPts}
+              </span>
+            ` : ''}
+          </button>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderCurrentView() {
+      // Si canviem de pestanya, aturem l'animació del canvas del skater si estava activa
+      if (skaterAnimId) {
+        cancelAnimationFrame(skaterAnimId);
+        skaterAnimId = null;
+      }
+
+      const container = document.getElementById('view-container');
+      switch (state.activeTab) {
+        case 'bloc1':
+          container.innerHTML = renderBloc1();
+          break;
+        case 'bloc2':
+          container.innerHTML = renderBloc2();
+          initSkaterSimulator();
+          break;
+        case 'bloc3':
+          container.innerHTML = renderBloc3();
+          break;
+        case 'bloc4':
+          container.innerHTML = renderBloc4();
+          break;
+        case 'bloc5':
+          container.innerHTML = renderBloc5();
+          break;
+        case 'resum':
+          container.innerHTML = renderResum();
+          break;
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 4. COMPONENTS REUTILITZABLES (TEST I PREGUNTES OBERTES)
+    // =========================================================================
+    function renderQuizSection(blocId) {
+      const questions = QUIZ_DATA[blocId] || [];
+      return `
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex items-center justify-between mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Preguntes Tipus Test</h3>
+                <p class="text-xs text-slate-500">Selecciona la resposta correcta (+10 punts per cada encert)</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              ${questions.filter(q => state.quizAnswers[q.id] === q.correct).length} / ${questions.length} encerts
+            </span>
+          </div>
+
+          <div class="space-y-6">
+            ${questions.map(q => {
+              const userAns = state.quizAnswers[q.id];
+              const hasAnswered = userAns !== undefined;
+              const isCorrect = userAns === q.correct;
+
+              return `
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="font-bold text-slate-900 text-sm sm:text-base mb-3.5">${q.question}</p>
+                  <div class="grid grid-cols-1 gap-2.5">
+                    ${q.options.map((opt, idx) => {
+                      let btnStyle = 'bg-white border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-slate-700';
+                      let badgeStyle = 'bg-slate-100 text-slate-600';
+                      let iconHtml = '';
+
+                      if (hasAnswered) {
+                        if (idx === q.correct) {
+                          btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ring-1 ring-emerald-500';
+                          badgeStyle = 'bg-emerald-600 text-white';
+                          iconHtml = '<i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>';
+                        } else if (idx === userAns) {
+                          btnStyle = 'bg-rose-50 border-rose-400 text-rose-950';
+                          badgeStyle = 'bg-rose-600 text-white';
+                          iconHtml = '<i data-lucide="x" class="w-4 h-4 text-rose-600 shrink-0"></i>';
+                        } else {
+                          btnStyle = 'bg-white/60 border-slate-200 text-slate-400 opacity-75';
+                        }
+                      }
+
+                      const letters = ['A', 'B', 'C', 'D'];
+                      return `
+                        <button onclick="answerQuiz('${q.id}', ${idx})"
+                          class="w-full text-left p-3 sm:p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${btnStyle}">
+                          <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeStyle}">
+                              ${letters[idx]}
+                            </span>
+                            <span class="text-xs sm:text-sm">${opt}</span>
+                          </div>
+                          ${iconHtml}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${hasAnswered ? `
+                    <div class="mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm flex items-start gap-2.5 ${
+                      isCorrect
+                        ? 'bg-emerald-100/70 text-emerald-900 border border-emerald-200'
+                        : 'bg-amber-100/80 text-amber-950 border border-amber-200'
+                    }">
+                      <i data-lucide="${isCorrect ? 'sparkles' : 'info'}" class="w-5 h-5 shrink-0 mt-0.5 ${isCorrect ? 'text-emerald-600' : 'text-amber-600'}"></i>
+                      <div>
+                        <span class="font-extrabold">${isCorrect ? 'Molt bé! (+10 punts)' : 'Revisa el raonament:'}</span>
+                        <span>${q.explanation}</span>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function answerQuiz(qId, optionIdx) {
+      state.quizAnswers[qId] = optionIdx;
+      saveState();
+      renderCurrentView();
+    }
+
+    function renderOpenQuestionsSection(blocId) {
+      const questions = OPEN_QUESTIONS[blocId] || [];
+      return `
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex items-center gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+              <i data-lucide="pen-tool" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">Preguntes Obertes de Raonament</h3>
+              <p class="text-xs text-slate-500">Redacta la teva justificació fent servir el vocabulari tècnic clau (fins a +20 punts)</p>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            ${questions.map(oq => {
+              const saved = state.openAnswers[oq.id] || { text: '', score: 0, evaluated: false, matched: [] };
+              return `
+                <div class="p-4 sm:p-5 rounded-xl bg-amber-50/40 border border-amber-200/80">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">${oq.title}</span>
+                    ${saved.evaluated ? `
+                      <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold font-mono-tech ${
+                        saved.score >= 15 ? 'bg-emerald-100 text-emerald-800' : saved.score >= 10 ? 'bg-amber-200 text-amber-900' : 'bg-rose-100 text-rose-800'
+                      }">
+                        Puntuació: ${saved.score} / 20 pts
+                      </span>
+                    ` : ''}
+                  </div>
+                  <p class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">${oq.prompt}</p>
+                  <p class="text-xs text-slate-500 italic mb-3">${oq.hint}</p>
+
+                  <textarea id="textarea_${oq.id}" rows="3"
+                    placeholder="Escriu aquí la teva resposta raonada..."
+                    class="w-full p-3.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition"
+                  >${saved.text}</textarea>
+
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="evaluateOpenQuestion('${blocId}', '${oq.id}')"
+                      class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                      <i data-lucide="check-square" class="w-4 h-4 text-amber-400"></i>
+                      Corregir resposta
+                    </button>
+                    <span class="text-[11px] text-slate-500">El sistema detecta el vocabulari tècnic i et mostra la resposta model.</span>
+                  </div>
+
+                  ${saved.evaluated ? `
+                    <div class="mt-4 p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+                      <div>
+                        <div class="text-xs font-bold text-slate-700 mb-1.5">Paraules clau tècniques detectades (${saved.matched.length}/${oq.keywords.length}):</div>
+                        <div class="flex flex-wrap gap-1.5">
+                          ${oq.keywords.map(kw => {
+                            const found = saved.matched.includes(kw.word);
+                            return `
+                              <span class="px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 ${
+                                found
+                                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                                  : 'bg-slate-100 text-slate-500 border border-slate-200'
+                              }">
+                                <i data-lucide="${found ? 'check' : 'minus'}" class="w-3 h-3"></i>
+                                ${kw.label}
+                              </span>
+                            `;
+                          }).join('')}
+                        </div>
+                      </div>
+
+                      <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                        <div class="font-extrabold text-blue-900 mb-1 flex items-center gap-1.5">
+                          <i data-lucide="book-open-check" class="w-4 h-4 text-blue-600"></i>
+                          Resposta Model del Solucionari:
+                        </div>
+                        <p>${oq.modelAnswer}</p>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[.,;:!?()'"·-]/g, ' ');
+    }
+
+    function evaluateOpenQuestion(blocId, oqId) {
+      const textarea = document.getElementById('textarea_' + oqId);
+      const rawText = textarea ? textarea.value.trim() : '';
+      const oq = OPEN_QUESTIONS[blocId].find(item => item.id === oqId);
+      if (!oq) return;
+
+      const clean = normalizeText(rawText);
+      const matched = [];
+
+      // Sinònims acceptats per facilitar la correcció natural a 2n ESO
+      const synonyms = {
+        'moviment': ['moviment', 'mou', 'mouen', 'velocitat', 'rapid'],
+        'posicio': ['posicio', 'alcada', 'altura', 'amunt'],
+        'enllacos': ['enllac', 'enllacos', 'unions'],
+        'atoms': ['atom', 'atoms', 'molecula', 'molecules'],
+        'efectes': ['efecte', 'efectes', 'manifesta', 'manifestacions', 'percebem'],
+        'fregament': ['fregament', 'friccio'],
+        'constant': ['constant', 'conserva', 'mateixa', 'igual', 'no desapareix', 'no ha desaparegut'],
+        'tensio': ['tensio', 'voltatge', 'volts'],
+        'alternador': ['alternador', 'generador'],
+        'induccio': ['induccio', 'electromagnetica', 'imant'],
+        'sequera': ['sequera', 'hidraulica', 'pluja', 'aigua'],
+        'plaques': ['placa', 'plaques', 'parcs solars', 'fotovoltaica'],
+        'abaratiment': ['abaratiment', 'barat', 'barates', 'preu', 'cost']
+      };
+
+      oq.keywords.forEach(kw => {
+        const candidates = synonyms[kw.word] || [kw.word];
+        const isPresent = candidates.some(cand => clean.includes(cand));
+        if (isPresent) {
+          matched.push(kw.word);
+        }
+      });
+
+      let score = 0;
+      if (rawText.length >= 8) {
+        const ratio = matched.length / oq.keywords.length;
+        score = Math.round(ratio * 20);
+        if (score === 0 && rawText.length >= 20) score = 4; // Esforç mínim redactat
+      }
+
+      state.openAnswers[oqId] = {
+        text: rawText,
+        score,
+        evaluated: true,
+        matched
+      };
+      saveState();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 5. BLOC 1: CONCEPTE D'ENERGIA, HISTÒRIA I TRANSFORMACIONS
+    // =========================================================================
+    const TRANSFORMATIONS_ITEMS = [
+      { id: 0, system: '1. Encenem una llanterna amb piles', icon: 'flashlight', init: 'Energia química', final: 'Llum (lluminosa)' },
+      { id: 1, system: '2. Un cotxe de benzina es posa en moviment', icon: 'car', init: 'Energia química', final: 'Energia cinètica' },
+      { id: 2, system: '3. Una persona esmorza i va en bicicleta', icon: 'bike', init: 'Energia química', final: 'Energia cinètica' },
+      { id: 3, system: '4. Connectem una bombeta a l’endoll', icon: 'lightbulb', init: 'Energia elèctrica', final: 'Llum (lluminosa)' },
+      { id: 4, system: '5. Escalfem un plat al forn elèctric', icon: 'flame', init: 'Energia elèctrica', final: 'Energia tèrmica (calorífica)' },
+      { id: 5, system: '6. Un arbre fa la fotosíntesi amb el Sol', icon: 'trees', init: 'Sol (radiació solar)', final: 'Energia química' }
+    ];
+
+    function renderBloc1() {
+      const initOptions = ['Energia química', 'Energia elèctrica', 'Sol (radiació solar)', 'Energia cinètica'];
+      const finalOptions = ['Llum (lluminosa)', 'Energia cinètica', 'Energia tèrmica (calorífica)', 'Energia química'];
+
+      return `
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600 bg-orange-100 px-3 py-1 rounded-full">Bloc 1</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Concepte d'energia, història i llei de conservació</h2>
+          <p class="text-sm text-slate-600 mt-1">Repassa l'evolució històrica de l'energia, la seva unitat al SI (Joule), el principi de conservació i les transformacions quotidianes.</p>
+        </div>
+
+        <!-- Activitat Interactiva: Taula de Transformacions (Exercici 2) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center">
+                <i data-lucide="repeat" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Activitat Interactiva · Transformacions d'energia</h3>
+                <p class="text-xs text-slate-500">Escull l'energia inicial (d'entrada) i l'energia final útil (de sortida) de cada sistema (+20 pts)</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold font-mono-tech px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+              ${state.b1TransScore || 0} / 20 pts
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-xs font-extrabold uppercase text-slate-500">
+                  <th class="py-3 px-3">Sistema o situació quotidiana</th>
+                  <th class="py-3 px-3">Energia inicial (d'entrada)</th>
+                  <th class="py-3 px-3">Energia final útil (de sortida)</th>
+                  <th class="py-3 px-3 text-center">Estat</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                ${TRANSFORMATIONS_ITEMS.map(item => {
+                  const sel = state.b1Transformations[item.id] || { init: '', final: '' };
+                  const isOk = sel.init === item.init && sel.final === item.final;
+                  const isAttempted = sel.init !== '' && sel.final !== '';
+
+                  return `
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-3 px-3 font-semibold text-slate-800 flex items-center gap-2.5">
+                        <i data-lucide="${item.icon}" class="w-4 h-4 text-orange-500 shrink-0"></i>
+                        <span>${item.system}</span>
+                      </td>
+                      <td class="py-3 px-3">
+                        <select onchange="updateTransformation(${item.id}, 'init', this.value)"
+                          class="w-full p-2 rounded-lg border text-xs sm:text-sm bg-white ${
+                            sel.init === item.init ? 'border-emerald-400 bg-emerald-50/40 font-semibold' : 'border-slate-300'
+                          }">
+                          <option value="">-- Selecciona --</option>
+                          ${initOptions.map(opt => `<option value="${opt}" ${sel.init === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td class="py-3 px-3">
+                        <select onchange="updateTransformation(${item.id}, 'final', this.value)"
+                          class="w-full p-2 rounded-lg border text-xs sm:text-sm bg-white ${
+                            sel.final === item.final ? 'border-emerald-400 bg-emerald-50/40 font-semibold' : 'border-slate-300'
+                          }">
+                          <option value="">-- Selecciona --</option>
+                          ${finalOptions.map(opt => `<option value="${opt}" ${sel.final === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td class="py-3 px-3 text-center">
+                        ${isOk
+                          ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700"><i data-lucide="check" class="w-3.5 h-3.5"></i> Correcte</span>'
+                          : isAttempted
+                            ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700"><i data-lucide="x" class="w-3.5 h-3.5"></i> Revisa</span>'
+                            : '<span class="text-slate-400 text-xs">Pendent</span>'
+                        }
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        ${renderQuizSection('bloc1')}
+        ${renderOpenQuestionsSection('bloc1')}
+      `;
+    }
+
+    function updateTransformation(id, field, value) {
+      if (!state.b1Transformations[id]) {
+        state.b1Transformations[id] = { init: '', final: '' };
+      }
+      state.b1Transformations[id][field] = value;
+
+      let correctCount = 0;
+      TRANSFORMATIONS_ITEMS.forEach(item => {
+        const s = state.b1Transformations[item.id];
+        if (s && s.init === item.init && s.final === item.final) {
+          correctCount++;
+        }
+      });
+      state.b1TransScore = Math.round((correctCount / TRANSFORMATIONS_ITEMS.length) * 20);
+      saveState();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 6. BLOC 2: SIMULADOR SKATER I CONSERVACIÓ DE L'ENERGIA
+    // =========================================================================
+    let skaterAnimId = null;
+    let skaterSim = {
+      startHeight: 4,     // 4 m o 7 m
+      friction: false,    // false = Sense fricció, true = Amb fricció
+      mass: 1,            // 0.6 (Lleugera), 1 (Normal), 1.5 (Pesada)
+      isRunning: true,
+      xNorm: 0,           // 0 a 1 al llarg de la pista
+      vNorm: 0,           // velocitat al llarg de la corba
+      thermalEnergy: 0,   // energia dissipada per fricció
+      totalEnergy: 0
+    };
+
+    // Perfil d'alçada de la pista (en metres, de 0 a 7 m) segons xNorm [0..1]
+    // x=0 -> 4m (o 7m), x=0.25 -> 0m (vall), x=0.52 -> 4m (turó), x=0.76 -> 1.5m, x=1.0 -> 7m (rampa final)
+    function getTrackHeightMeters(x, startH) {
+      if (x <= 0.25) {
+        // Baixada inicial de startH fins a 0m
+        const t = x / 0.25;
+        return startH * 0.5 * (1 + Math.cos(Math.PI * t));
+      } else if (x <= 0.52) {
+        // Pujada de 0m fins al turó de 4m
+        const t = (x - 0.25) / 0.27;
+        return 4 * 0.5 * (1 - Math.cos(Math.PI * t));
+      } else if (x <= 0.76) {
+        // Baixada del turó de 4m fins a 1.5m
+        const t = (x - 0.52) / 0.24;
+        return 1.5 + 2.5 * 0.5 * (1 + Math.cos(Math.PI * t));
+      } else {
+        // Pujada final des de 1.5m fins a 7m
+        const t = (x - 0.76) / 0.24;
+        return 1.5 + 5.5 * Math.pow(t, 1.65);
+      }
+    }
+
+    function resetSkaterSim() {
+      skaterSim.xNorm = 0.001;
+      skaterSim.vNorm = 0;
+      skaterSim.thermalEnergy = 0;
+      const g = 9.8;
+      skaterSim.totalEnergy = skaterSim.mass * g * skaterSim.startHeight;
+      skaterSim.isRunning = true;
+    }
+
+    function setSkaterParam(param, val) {
+      skaterSim[param] = val;
+      resetSkaterSim();
+      // Actualitzar estil dels botons del simulador
+      renderCurrentView();
+    }
+
+    function toggleSkaterPlay() {
+      skaterSim.isRunning = !skaterSim.isRunning;
+      const btn = document.getElementById('skater-play-btn');
+      if (btn) {
+        btn.innerHTML = skaterSim.isRunning
+          ? '<i data-lucide="pause" class="w-4 h-4"></i> Pausa'
+          : '<i data-lucide="play" class="w-4 h-4"></i> Reprèn';
+        lucide.createIcons();
+      }
+    }
+
+    function initSkaterSimulator() {
+      resetSkaterSim();
+      const canvas = document.getElementById('skater-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = 310;
+      }
+      resizeCanvas();
+
+      let lastTime = performance.now();
+
+      function step(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.035);
+        lastTime = now;
+
+        const g = 9.8;
+        const m = skaterSim.mass;
+        skaterSim.totalEnergy = m * g * skaterSim.startHeight;
+
+        if (skaterSim.isRunning) {
+          // Sub-steps per estabilitat física
+          const subSteps = 8;
+          const subDt = dt / subSteps;
+
+          for (let i = 0; i < subSteps; i++) {
+            const dx = 0.001;
+            const h1 = getTrackHeightMeters(Math.max(0, skaterSim.xNorm - dx), skaterSim.startHeight);
+            const h2 = getTrackHeightMeters(Math.min(1, skaterSim.xNorm + dx), skaterSim.startHeight);
+            const slope = (h2 - h1) / (2 * dx); // dH/dx
+
+            // Acceleració tangencial proporcional a -g * slope
+            let accel = -0.14 * slope;
+            skaterSim.vNorm += accel * subDt;
+
+            // Fricció
+            if (skaterSim.friction) {
+              const damping = 0.9965;
+              skaterSim.vNorm *= damping;
+            }
+
+            skaterSim.xNorm += skaterSim.vNorm * subDt;
+
+            // Límits de pista
+            if (skaterSim.xNorm < 0) {
+              skaterSim.xNorm = 0;
+              skaterSim.vNorm = Math.abs(skaterSim.vNorm) * 0.9;
+            }
+            if (skaterSim.xNorm > 1) {
+              skaterSim.xNorm = 1;
+              skaterSim.vNorm = -Math.abs(skaterSim.vNorm) * 0.9;
+            }
+
+            // Assegurar conservació exacta d'energia per evitar deriva numèrica
+            const curH = getTrackHeightMeters(skaterSim.xNorm, skaterSim.startHeight);
+            if (!skaterSim.friction) {
+              const ep = m * g * curH;
+              if (ep >= skaterSim.totalEnergy) {
+                // Punt de retorn màxim!
+                skaterSim.vNorm = -skaterSim.vNorm;
+                skaterSim.xNorm += skaterSim.vNorm * subDt * 2;
+              }
+            }
+          }
+        }
+
+        // Càlcul d'energies per a les barres
+        const curH = Math.min(getTrackHeightMeters(skaterSim.xNorm, skaterSim.startHeight), skaterSim.startHeight);
+        let ep = m * g * curH;
+        let ek = 0;
+
+        if (!skaterSim.friction) {
+          skaterSim.thermalEnergy = 0;
+          ek = Math.max(0, skaterSim.totalEnergy - ep);
+        } else {
+          // Amb fricció, l'energia mecànica disponible disminueix amb la velocitat
+          const vEst = Math.abs(skaterSim.vNorm) * 28;
+          const ekRaw = 0.5 * m * vEst * vEst;
+          const mech = Math.min(skaterSim.totalEnergy, ep + ekRaw);
+          // La tèrmica mai baixa (sempre creix o es manté)
+          const newThermal = Math.max(skaterSim.thermalEnergy, skaterSim.totalEnergy - mech);
+          skaterSim.thermalEnergy = Math.min(skaterSim.totalEnergy, newThermal);
+          const remMech = Math.max(0, skaterSim.totalEnergy - skaterSim.thermalEnergy);
+          ep = Math.min(remMech, ep);
+          ek = Math.max(0, remMech - ep);
+        }
+
+        drawSkaterScene(ctx, canvas.width, canvas.height, curH, ek, ep, skaterSim.thermalEnergy, skaterSim.totalEnergy);
+        skaterAnimId = requestAnimationFrame(step);
+      }
+
+      skaterAnimId = requestAnimationFrame(step);
+    }
+
+    function drawSkaterScene(ctx, W, H, curH, ek, ep, eth, etot) {
+      ctx.clearRect(0, 0, W, H);
+
+      // Fons cel degradat
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#e0f2fe');
+      sky.addColorStop(1, '#f8fafc');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      const padLeft = 48;
+      const padRight = 28;
+      const groundY = H - 36;
+      const topY = 28;
+      const trackW = W - padLeft - padRight;
+      const maxMeters = 7.5;
+      const pxPerMeter = (groundY - topY) / maxMeters;
+
+      // Graella d'alçades (0m, 2m, 4m, 6m, 7m)
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.font = 'bold 11px JetBrains Mono, monospace';
+      ctx.fillStyle = '#475569';
+
+      [0, 2, 4, 6, 7].forEach(m => {
+        const y = groundY - m * pxPerMeter;
+        ctx.beginPath();
+        ctx.moveTo(padLeft - 6, y);
+        ctx.lineTo(W - padRight, y);
+        ctx.stroke();
+        ctx.fillText(m + 'm', 10, y + 4);
+      });
+
+      // Terra
+      ctx.fillStyle = '#84cc16';
+      ctx.fillRect(0, groundY, W, H - groundY);
+      ctx.fillStyle = '#65a30d';
+      ctx.fillRect(0, groundY, W, 4);
+
+      // Dibuixar la pista
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const xn = i / 100;
+        const hm = getTrackHeightMeters(xn, skaterSim.startHeight);
+        const px = padLeft + xn * trackW;
+        const py = groundY - hm * pxPerMeter;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 6]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Punts clau vermells (Inici, 0m, Turó 4m, Final 7m)
+      const keyPoints = [0, 0.25, 0.52, 1.0];
+      keyPoints.forEach(kp => {
+        const px = padLeft + kp * trackW;
+        const py = groundY - getTrackHeightMeters(kp, skaterSim.startHeight) * pxPerMeter;
+        ctx.beginPath();
+        ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#ef4444';
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // Dibuixar el Skater
+      const sx = padLeft + skaterSim.xNorm * trackW;
+      const sy = groundY - curH * pxPerMeter;
+      const radius = 10 + skaterSim.mass * 4;
+
+      // Monopatí
+      ctx.save();
+      ctx.translate(sx, sy - 6);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(-14, 0, 28, 4);
+      // Cos / Casc del skater
+      ctx.beginPath();
+      ctx.arc(0, -radius, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#2563eb';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Casc vermell
+      ctx.beginPath();
+      ctx.arc(0, -radius - 2, radius * 0.75, Math.PI, 0);
+      ctx.fillStyle = '#dc2626';
+      ctx.fill();
+      ctx.restore();
+
+      // Actualitzar les barres d'energia del DOM
+      const maxScale = 1.5 * 9.8 * 7; // Escala màxima fixa perquè es vegi la diferència de massa i alçada
+      const setBar = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.style.height = Math.min(100, Math.round((val / maxScale) * 100)) + '%';
+      };
+      setBar('bar-ek', ek);
+      setBar('bar-ep', ep);
+      setBar('bar-eth', eth);
+      setBar('bar-etot', etot);
+
+      const hLabel = document.getElementById('skater-height-readout');
+      if (hLabel) hLabel.textContent = curH.toFixed(1) + ' m';
+    }
+
+    function renderBloc2() {
+      return `
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Bloc 2</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Raonament amb el Simulador: Energia Cinètica i Potencial</h2>
+          <p class="text-sm text-slate-600 mt-1">Experimenta amb el simulador de la pista del patinador (amb fricció i sense fricció) per comprovar com es transforma l'energia.</p>
+        </div>
+
+        <!-- MINI-SIMULADOR INTERACTIU -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="sliders" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Simulador Interactiu · Pista del Skater</h3>
+                <p class="text-xs text-slate-500">Canvia l'alçada inicial, activa la fricció o modifica la massa i observa les barres d'energia</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="skater-play-btn" onclick="toggleSkaterPlay()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 hover:bg-slate-700">
+                <i data-lucide="pause" class="w-4 h-4"></i> Pausa
+              </button>
+              <button onclick="resetSkaterSim()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 hover:bg-amber-300">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reiniciar Skater
+              </button>
+            </div>
+          </div>
+
+          <!-- Controls del simulador -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+            <!-- Alçada inicial -->
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1.5">1. Alçada de sortida</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="setSkaterParam('startHeight', 4)" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition ${skaterSim.startHeight === 4 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300'}">
+                  Cas A: 4 m
+                </button>
+                <button onclick="setSkaterParam('startHeight', 7)" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition ${skaterSim.startHeight === 7 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300'}">
+                  Cas B: 7 m
+                </button>
+              </div>
+            </div>
+
+            <!-- Fricció -->
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1.5">2. Fricció a la pista</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="setSkaterParam('friction', false)" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition ${!skaterSim.friction ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300'}">
+                  Sense fricció
+                </button>
+                <button onclick="setSkaterParam('friction', true)" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition ${skaterSim.friction ? 'bg-orange-600 text-white border-orange-600' : 'bg-white text-slate-700 border-slate-300'}">
+                  Amb fricció
+                </button>
+              </div>
+            </div>
+
+            <!-- Massa -->
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1.5">3. Massa del patinador</label>
+              <div class="grid grid-cols-3 gap-1">
+                <button onclick="setSkaterParam('mass', 0.6)" class="py-1.5 px-1.5 rounded-lg text-xs font-bold border transition ${skaterSim.mass === 0.6 ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-300'}">
+                  Petita
+                </button>
+                <button onclick="setSkaterParam('mass', 1)" class="py-1.5 px-1.5 rounded-lg text-xs font-bold border transition ${skaterSim.mass === 1 ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-300'}">
+                  Normal
+                </button>
+                <button onclick="setSkaterParam('mass', 1.5)" class="py-1.5 px-1.5 rounded-lg text-xs font-bold border transition ${skaterSim.mass === 1.5 ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-300'}">
+                  Gran
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas + Gràfic de Barres d'Energia -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div class="lg:col-span-8 relative rounded-xl overflow-hidden border border-slate-300 bg-sky-50">
+              <canvas id="skater-canvas" class="w-full block"></canvas>
+              <div class="absolute top-2.5 right-3 bg-white/90 backdrop-blur px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-mono-tech font-bold text-slate-800">
+                Alçada actual: <span id="skater-height-readout" class="text-blue-600">4.0 m</span>
+              </div>
+            </div>
+
+            <!-- Barres d'Energia en temps real -->
+            <div class="lg:col-span-4 bg-slate-900 text-white rounded-xl p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Gràfic d'Energia</span>
+                <span class="text-[11px] text-amber-400 font-semibold">Temps real</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-3 h-48 items-end px-2 pt-4 pb-2 bg-slate-800/60 rounded-xl border border-slate-700/70">
+                <div class="flex flex-col items-center h-full justify-end">
+                  <div class="w-full bg-slate-700/50 rounded-t-md h-full flex items-end overflow-hidden">
+                    <div id="bar-ek" class="w-full bg-emerald-400 transition-all duration-75" style="height: 0%"></div>
+                  </div>
+                  <span class="text-[11px] font-bold text-emerald-400 mt-2">Cinètica</span>
+                </div>
+                <div class="flex flex-col items-center h-full justify-end">
+                  <div class="w-full bg-slate-700/50 rounded-t-md h-full flex items-end overflow-hidden">
+                    <div id="bar-ep" class="w-full bg-blue-400 transition-all duration-75" style="height: 55%"></div>
+                  </div>
+                  <span class="text-[11px] font-bold text-blue-400 mt-2">Potencial</span>
+                </div>
+                <div class="flex flex-col items-center h-full justify-end">
+                  <div class="w-full bg-slate-700/50 rounded-t-md h-full flex items-end overflow-hidden">
+                    <div id="bar-eth" class="w-full bg-orange-500 transition-all duration-75" style="height: 0%"></div>
+                  </div>
+                  <span class="text-[11px] font-bold text-orange-400 mt-2">Tèrmica</span>
+                </div>
+                <div class="flex flex-col items-center h-full justify-end">
+                  <div class="w-full bg-slate-700/50 rounded-t-md h-full flex items-end overflow-hidden">
+                    <div id="bar-etot" class="w-full bg-purple-400 transition-all duration-75" style="height: 55%"></div>
+                  </div>
+                  <span class="text-[11px] font-bold text-purple-300 mt-2">Total</span>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-slate-400 mt-3 leading-snug">
+                Observa que la barra <strong class="text-purple-300">Total</strong> mai canvia d'alçada: l'energia només es transforma!
+              </p>
+            </div>
+          </div>
+        </section>
+
+        ${renderQuizSection('bloc2')}
+        ${renderOpenQuestionsSection('bloc2')}
+      `;
+    }
+
+    // =========================================================================
+    // 7. BLOC 3: L'ELECTRICITAT I LA CADENA DE VALOR DEL SISTEMA ELÈCTRIC
+    // =========================================================================
+    const CORRECT_GRID_ORDER = [
+      'Generació',
+      'Transport (o transmissió)',
+      'Distribució',
+      'Comercialització'
+    ];
+
+    const GRID_DESCRIPTIONS = {
+      'Generació': 'Es produeix l’energia elèctrica a les centrals (10.000 V - 26.000 V) a partir d’una font primària.',
+      'Transport (o transmissió)': 'L’electricitat viatja a llarga distància per les torres d’alta tensió (400.000 V) amb baixa intensitat.',
+      'Distribució': 'Les estacions transformadores disminueixen la tensió i augmenten la intensitat fins als 230 V.',
+      'Comercialització': 'L’electricitat arriba en baixa tensió (230 V) al consum final: llars, hospitals, escoles i indústries.'
+    };
+
+    function renderBloc3() {
+      return `
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-100 px-3 py-1 rounded-full">Bloc 3</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">L'electricitat i la cadena de valor del sistema elèctric</h2>
+          <p class="text-sm text-slate-600 mt-1">De la central elèctrica fins a l'endoll de casa: ordena les fases i domina el paper dels transformadors.</p>
+        </div>
+
+        <!-- Activitat Interactiva: Ordenar les 4 fases -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                <i data-lucide="arrow-up-down" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Activitat Interactiva · Ordena el viatge de l'electricitat</h3>
+                <p class="text-xs text-slate-500">Fes servir les fletxes per ordenar les 4 fases de la 1a (central) a la 4a (endoll de casa) (+20 pts)</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold font-mono-tech px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              ${state.b3OrderScore || 0} / 20 pts
+            </span>
+          </div>
+
+          <div class="space-y-2.5 max-w-3xl mx-auto">
+            ${state.b3Order.map((phase, idx) => {
+              const isRightPos = state.b3OrderChecked && phase === CORRECT_GRID_ORDER[idx];
+              const isWrongPos = state.b3OrderChecked && phase !== CORRECT_GRID_ORDER[idx];
+
+              return `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border transition ${
+                  isRightPos
+                    ? 'bg-emerald-50 border-emerald-400'
+                    : isWrongPos
+                      ? 'bg-rose-50 border-rose-300'
+                      : 'bg-slate-50 border-slate-200'
+                }">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-slate-900 text-amber-400 font-mono-tech font-extrabold text-sm flex items-center justify-center shrink-0">
+                      ${idx + 1}
+                    </span>
+                    <div>
+                      <div class="font-extrabold text-slate-900 text-sm sm:text-base">${phase}</div>
+                      <div class="text-xs text-slate-600">${GRID_DESCRIPTIONS[phase]}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="moveGridPhase(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
+                      class="p-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-30">
+                      <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="moveGridPhase(${idx}, 1)" ${idx === 3 ? 'disabled' : ''}
+                      class="p-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-30">
+                      <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button onclick="checkGridOrder()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              Comprovar l'ordre
+            </button>
+            ${state.b3OrderChecked ? `
+              <span class="text-xs sm:text-sm font-bold ${state.b3OrderScore === 20 ? 'text-emerald-700' : 'text-amber-700'}">
+                ${state.b3OrderScore === 20
+                  ? 'Excel·lent! Has ordenat perfectament la cadena: Generació → Transport → Distribució → Comercialització.'
+                  : `Tens ${state.b3OrderScore / 5} de 4 fases al lloc correcte. Revisa l'ordre i torna-ho a comprovar!`}
+              </span>
+            ` : ''}
+          </div>
+        </section>
+
+        ${renderQuizSection('bloc3')}
+        ${renderOpenQuestionsSection('bloc3')}
+      `;
+    }
+
+    function moveGridPhase(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= state.b3Order.length) return;
+      const arr = [...state.b3Order];
+      [arr[index], arr[target]] = [arr[target], arr[index]];
+      state.b3Order = arr;
+      state.b3OrderChecked = false;
+      saveState();
+      renderCurrentView();
+    }
+
+    function checkGridOrder() {
+      let correct = 0;
+      state.b3Order.forEach((p, i) => {
+        if (p === CORRECT_GRID_ORDER[i]) correct++;
+      });
+      state.b3OrderScore = correct * 5;
+      state.b3OrderChecked = true;
+      saveState();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 8. BLOC 4: CENTRALS DE GENERACIÓ ELÈCTRICA I EL NOSTRE ENTORN
+    // =========================================================================
+    const POWER_PLANTS = {
+      nuclear: {
+        name: 'Central Nuclear (ex. Ascó)',
+        icon: 'atom',
+        steps: [
+          { label: 'Font primària', value: 'Urani-235', options: ['Urani-235', 'Gas natural', 'Vent'] },
+          { label: 'Procés inicial', value: 'Reacció nuclear de fissió', options: ['Combustió', 'Reacció nuclear de fissió', 'Efecte fotoelèctric'] },
+          { label: 'Fluid', value: 'Calor → Vapor a pressió', options: ['Calor → Vapor a pressió', 'Corrent continu', 'Aigua embassada'] },
+          { label: 'Màquines', value: 'Turbina → Generador', options: ['Plaques de silici → Inversor', 'Turbina → Generador', 'Miralls heliòstats'] },
+          { label: 'Sortida', value: 'Electricitat (CA)', options: ['Electricitat (CA)'] }
+        ]
+      },
+      termica: {
+        name: 'Central Tèrmica / Cicle Combinat',
+        icon: 'flame',
+        steps: [
+          { label: 'Font primària', value: 'Combustibles fòssils (carbó, gas)', options: ['Combustibles fòssils (carbó, gas)', 'Urani-235', 'Radiació solar'] },
+          { label: 'Procés inicial', value: 'Reacció química de combustió', options: ['Fissió nuclear', 'Reacció química de combustió', 'Inducció directa'] },
+          { label: 'Fluid', value: 'Calor → Vapor (E. cinètica)', options: ['Calor → Vapor (E. cinètica)', 'Efecte fotoelèctric', 'Mareomotriu'] },
+          { label: 'Màquines', value: 'Turbina → Alternador', options: ['Turbina → Alternador', 'Inversor CC/CA', 'Pales del rotor'] },
+          { label: 'Sortida', value: 'Electricitat (CA)', options: ['Electricitat (CA)'] }
+        ]
+      },
+      eolica: {
+        name: 'Central Eòlica (ex. Parc de Rubió)',
+        icon: 'wind',
+        steps: [
+          { label: 'Font primària', value: 'Vent (E. cinètica)', options: ['Vent (E. cinètica)', 'Aigua embassada', 'Biomassa'] },
+          { label: 'Captació', value: 'Moviment de l’eix / rotor (pales)', options: ['Caldera de vapor', 'Moviment de l’eix / rotor (pales)', 'Cel·les de silici'] },
+          { label: 'Conversió', value: 'Alternador (Inducció electromagnètica)', options: ['Alternador (Inducció electromagnètica)', 'Reacció de fissió', 'Inversor'] },
+          { label: 'Sortida', value: 'Electricitat (CA)', options: ['Electricitat (CA)'] }
+        ]
+      },
+      fotovoltaica: {
+        name: 'Central Solar Fotovoltaica',
+        icon: 'sun',
+        steps: [
+          { label: 'Font primària', value: 'Sol (Radiació solar)', options: ['Sol (Radiació solar)', 'Calor interior de la Terra', 'Carbó'] },
+          { label: 'Captació', value: 'Plaques solars (Efecte fotoelèctric)', options: ['Turbina de vapor', 'Plaques solars (Efecte fotoelèctric)', 'Embassament'] },
+          { label: 'Primer corrent', value: 'Electricitat en Corrent Continu (CC)', options: ['Electricitat en Corrent Continu (CC)', 'Vapor sobreescalfat', 'Gas natural'] },
+          { label: 'Adaptació', value: 'Inversor (CC → Corrent Altern CA)', options: ['Alternador giratori', 'Inversor (CC → Corrent Altern CA)', 'Caldera'] }
+        ]
+      },
+      hidraulica: {
+        name: 'Central Hidràulica',
+        icon: 'waves',
+        steps: [
+          { label: 'Font primària', value: 'Aigua emmagatzemada (E. potencial)', options: ['Aigua emmagatzemada (E. potencial)', 'Vent', 'Urani-235'] },
+          { label: 'Conducció', value: 'Canonades (E. cinètica + E. potencial)', options: ['Plaques de silici', 'Canonades (E. cinètica + E. potencial)', 'Combustió'] },
+          { label: 'Màquines', value: 'Moviment de la turbina → Generador', options: ['Moviment de la turbina → Generador', 'Inversor CC/CA', 'Miralls heliòstats'] },
+          { label: 'Sortida', value: 'Electricitat (CA)', options: ['Electricitat (CA)'] }
+        ]
+      }
+    };
+
+    let b4UserSelections = {};
+
+    function renderBloc4() {
+      const plantKey = state.b4SelectedPlant || 'nuclear';
+      const plant = POWER_PLANTS[plantKey];
+      const completedCount = Object.keys(state.b4CompletedPlants).length;
+
+      return `
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full">Bloc 4</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Centrals de generació elèctrica i el nostre entorn</h2>
+          <p class="text-sm text-slate-600 mt-1">Construeix les cadenes de transformació energètica de cada central i reconeix les centrals properes al nostre territori.</p>
+        </div>
+
+        <!-- Activitat Interactiva: Construeix la cadena de la central -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Activitat Interactiva · Esquemes de transformació dins de cada central</h3>
+                <p class="text-xs text-slate-500">Completa les 5 centrals per aconseguir els 20 punts (+4 pts per central completada)</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold font-mono-tech px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
+              ${state.b4Score || 0} / 20 pts (${completedCount}/5 centrals)
+            </span>
+          </div>
+
+          <!-- Selector de Central -->
+          <div class="flex flex-wrap gap-2 mb-5">
+            ${Object.entries(POWER_PLANTS).map(([key, p]) => {
+              const isSel = key === plantKey;
+              const isDone = state.b4CompletedPlants[key];
+              return `
+                <button onclick="selectPowerPlant('${key}')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-2 ${
+                    isSel
+                      ? 'bg-purple-600 text-white border-purple-600 shadow-sm'
+                      : isDone
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  }">
+                  <i data-lucide="${p.icon}" class="w-4 h-4"></i>
+                  <span>${p.name}</span>
+                  ${isDone ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Cadena de passos de la central seleccionada -->
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+              <i data-lucide="${plant.icon}" class="w-5 h-5 text-purple-600"></i>
+              Cadena de funcionament: ${plant.name}
+            </h4>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${plant.steps.map((step, sIdx) => {
+                const keyId = `${plantKey}_${sIdx}`;
+                const chosen = state.b4CompletedPlants[plantKey] ? step.value : (b4UserSelections[keyId] || (step.options.length === 1 ? step.value : ''));
+                const isOk = chosen === step.value;
+
+                return `
+                  <div class="p-3.5 rounded-xl bg-white border ${isOk ? 'border-emerald-400' : 'border-slate-200'} shadow-sm">
+                    <div class="text-[11px] font-extrabold uppercase text-slate-400 mb-1">Pas ${sIdx + 1} · ${step.label}</div>
+                    ${step.options.length === 1 ? `
+                      <div class="p-2 rounded-lg bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm border border-emerald-200">
+                        ${step.value}
+                      </div>
+                    ` : `
+                      <select onchange="updatePlantStep('${plantKey}', ${sIdx}, this.value)"
+                        class="w-full p-2 rounded-lg border text-xs sm:text-sm ${isOk ? 'border-emerald-400 bg-emerald-50/50 font-bold text-emerald-950' : 'border-slate-300 bg-white'}">
+                        <option value="">-- Tria el pas --</option>
+                        ${step.options.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                      </select>
+                    `}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${state.b4CompletedPlants[plantKey] ? `
+              <div class="mt-4 p-3 rounded-xl bg-emerald-100/80 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-bold flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-emerald-600"></i>
+                Cadena completada correctament! (+4 punts sumats)
+              </div>
+            ` : ''}
+          </div>
+        </section>
+
+        ${renderQuizSection('bloc4')}
+        ${renderOpenQuestionsSection('bloc4')}
+      `;
+    }
+
+    function selectPowerPlant(key) {
+      state.b4SelectedPlant = key;
+      saveState();
+      renderCurrentView();
+    }
+
+    function updatePlantStep(plantKey, stepIdx, val) {
+      b4UserSelections[`${plantKey}_${stepIdx}`] = val;
+      const plant = POWER_PLANTS[plantKey];
+      const allCorrect = plant.steps.every((st, idx) => {
+        if (st.options.length === 1) return true;
+        return b4UserSelections[`${plantKey}_${idx}`] === st.value;
+      });
+
+      if (allCorrect && !state.b4CompletedPlants[plantKey]) {
+        state.b4CompletedPlants[plantKey] = true;
+        state.b4Score = Object.keys(state.b4CompletedPlants).length * 4;
+      }
+      saveState();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 9. BLOC 5: ANÀLISI DE DADES I PENSAMENT CRÍTIC ENERGÈTIC (2021-2025)
+    // =========================================================================
+    const MIX_DATA = [
+      { year: '2021', eolica: 23, nuclear: 21, solar: 8, cicle: 17, hidraulica: 12, carbo: 2, altres: 17 },
+      { year: '2022', eolica: 22, nuclear: 20, solar: 10, cicle: 25, hidraulica: 7, carbo: 3, altres: 13 },
+      { year: '2023', eolica: 24, nuclear: 20, solar: 14, cicle: 17, hidraulica: 10, carbo: 1.5, altres: 13.5 },
+      { year: '2024', eolica: 23, nuclear: 20, solar: 17, cicle: 13, hidraulica: 13, carbo: 1, altres: 13 },
+      { year: '2025', eolica: 24, nuclear: 20, solar: 19, cicle: 14, hidraulica: 12, carbo: 0.3, altres: 10.7 }
+    ];
+
+    let selectedMixYear = '2025';
+
+    function renderBloc5() {
+      const activeYearObj = MIX_DATA.find(d => d.year === selectedMixYear) || MIX_DATA[4];
+
+      return `
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 bg-teal-100 px-3 py-1 rounded-full">Bloc 5</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Anàlisi de dades i pensament crític energètic (2021-2025)</h2>
+          <p class="text-sm text-slate-600 mt-1">Interpreta l'evolució de la generació elèctrica a Espanya i analitza l'eficiència, l'estabilitat i la transició energètica.</p>
+        </div>
+
+        <!-- Gràfic Interactiu de Generació Elèctrica 2021-2025 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Generació elèctrica a Espanya (2021 - 2025)</h3>
+                <p class="text-xs text-slate-500">Fes clic sobre qualsevol any per inspeccionar el percentatge de cada tecnologia</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Eòlica</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-blue-900 inline-block"></span> Nuclear</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-orange-500 inline-block"></span> Solar FV</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-amber-300 inline-block"></span> Cicle combinat</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-sky-400 inline-block"></span> Hidràulica</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-stone-700 inline-block"></span> Carbó</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Barres apilades -->
+            <div class="lg:col-span-7 grid grid-cols-5 gap-3 sm:gap-5 h-64 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              ${MIX_DATA.map(d => {
+                const isSelected = d.year === selectedMixYear;
+                return `
+                  <button onclick="selectMixYear('${d.year}')" class="flex flex-col items-center h-full justify-end group focus:outline-none">
+                    <div class="w-full max-w-[54px] h-full flex flex-col-reverse rounded-lg overflow-hidden border-2 transition-all ${
+                      isSelected ? 'border-slate-900 scale-105 shadow-md' : 'border-transparent opacity-85 group-hover:opacity-100'
+                    }">
+                      <div style="height: ${d.eolica}%" class="bg-emerald-500" title="Eòlica: ${d.eolica}%"></div>
+                      <div style="height: ${d.nuclear}%" class="bg-blue-900" title="Nuclear: ${d.nuclear}%"></div>
+                      <div style="height: ${d.solar}%" class="bg-orange-500" title="Solar FV: ${d.solar}%"></div>
+                      <div style="height: ${d.cicle}%" class="bg-amber-300" title="Cicle combinat: ${d.cicle}%"></div>
+                      <div style="height: ${d.hidraulica}%" class="bg-sky-400" title="Hidràulica: ${d.hidraulica}%"></div>
+                      <div style="height: ${Math.max(d.carbo, 1)}%" class="bg-stone-700" title="Carbó: ${d.carbo}%"></div>
+                      <div style="height: ${d.altres}%" class="bg-slate-300" title="Altres: ${d.altres}%"></div>
+                    </div>
+                    <span class="mt-2 text-xs font-extrabold font-mono-tech px-2 py-0.5 rounded ${
+                      isSelected ? 'bg-slate-900 text-amber-400' : 'text-slate-600'
+                    }">${d.year}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Detall de l'any seleccionat -->
+            <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-3">
+                <span class="text-sm font-extrabold text-amber-400">Desglossament Any ${activeYearObj.year}</span>
+                <span class="text-xs text-slate-400">% generació elèctrica</span>
+              </div>
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="flex justify-between items-center">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Eòlica</span>
+                  <span class="font-mono-tech font-bold">${activeYearObj.eolica}%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-500"></span> Nuclear</span>
+                  <span class="font-mono-tech font-bold">${activeYearObj.nuclear}%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-orange-500"></span> Solar Fotovoltaica</span>
+                  <span class="font-mono-tech font-bold text-orange-400">${activeYearObj.solar}%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-300"></span> Cicle Combinat (gas)</span>
+                  <span class="font-mono-tech font-bold text-amber-300">${activeYearObj.cicle}%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-sky-400"></span> Hidràulica</span>
+                  <span class="font-mono-tech font-bold">${activeYearObj.hidraulica}%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-stone-500"></span> Carbó</span>
+                  <span class="font-mono-tech font-bold text-stone-300">${activeYearObj.carbo}%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        ${renderQuizSection('bloc5')}
+        ${renderOpenQuestionsSection('bloc5')}
+      `;
+    }
+
+    function selectMixYear(yr) {
+      selectedMixYear = yr;
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 10. PANTALLA FINAL: RESUM DE RESULTATS I CERTIFICAT
+    // =========================================================================
+    function renderResum() {
+      const { scores, total, maxTotal } = calculateScores();
+      const grade10 = ((total / maxTotal) * 10).toFixed(1);
+      const pct = Math.round((total / maxTotal) * 100);
+
+      let feedbackTitle = 'Bon inici! Continua practicant';
+      let feedbackMsg = 'Revisa els blocs on tens menys puntuació i fixa’t en les paraules clau destacades a les respostes model del solucionari.';
+      let badgeColor = 'from-amber-500 to-orange-500';
+
+      if (pct >= 85) {
+        feedbackTitle = 'Excel·lent! Domines el Tema 2 de Tecnologia';
+        feedbackMsg = 'Has demostrat un domini rigorós del vocabulari tècnic, la conservació de l’energia, la xarxa elèctrica i el funcionament de les centrals.';
+        badgeColor = 'from-emerald-500 to-teal-600';
+      } else if (pct >= 60) {
+        feedbackTitle = 'Molt bona feina! Vas pel bon camí';
+        feedbackMsg = 'Ja domines la major part dels conceptes clau. Repassa les preguntes obertes per arrodonir les justificacions amb tot el vocabulari tècnic.';
+        badgeColor = 'from-blue-600 to-indigo-600';
+      }
+
+      const blocInfos = [
+        { id: 'bloc1', name: 'Bloc 1 · Concepte d’energia i transformacions', max: 100 },
+        { id: 'bloc2', name: 'Bloc 2 · Energia cinètica, potencial i conservació', max: 50 },
+        { id: 'bloc3', name: 'Bloc 3 · L’electricitat i la cadena de valor', max: 70 },
+        { id: 'bloc4', name: 'Bloc 4 · Centrals de generació i entorn', max: 70 },
+        { id: 'bloc5', name: 'Bloc 5 · Anàlisi de dades i pensament crític', max: 40 }
+      ];
+
+      return `
+        <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden max-w-4xl mx-auto">
+          <div class="bg-gradient-to-r ${badgeColor} p-6 sm:p-8 text-white text-center">
+            <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur mx-auto flex items-center justify-center mb-4">
+              <i data-lucide="award" class="w-9 h-9 text-white"></i>
+            </div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-white/80">Institut Pere Vives · Tecnologia 2n d'ESO</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">${feedbackTitle}</h2>
+            <p class="text-sm text-white/90 max-w-xl mx-auto mt-2">${feedbackMsg}</p>
+
+            <div class="mt-6 inline-flex items-center gap-6 bg-slate-950/30 backdrop-blur px-6 py-4 rounded-2xl border border-white/20">
+              <div>
+                <div class="text-xs uppercase text-white/75 font-semibold">Puntuació Total</div>
+                <div class="text-2xl sm:text-3xl font-extrabold font-mono-tech">${total} <span class="text-base font-normal">/ ${maxTotal}</span></div>
+              </div>
+              <div class="h-10 w-px bg-white/25"></div>
+              <div>
+                <div class="text-xs uppercase text-white/75 font-semibold">Nota Equivalent</div>
+                <div class="text-2xl sm:text-3xl font-extrabold font-mono-tech text-amber-300">${grade10} <span class="text-base font-normal">/ 10</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <h3 class="text-base font-extrabold text-slate-900 mb-4">Desglossament per blocs del temari</h3>
+            <div class="space-y-4">
+              ${blocInfos.map(b => {
+                const s = scores[b.id] || 0;
+                const p = Math.round((s / b.max) * 100);
+                return `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex justify-between items-center text-sm font-bold text-slate-800 mb-2">
+                      <span>${b.name}</span>
+                      <span class="font-mono-tech text-slate-900">${s} / ${b.max} pts (${p}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-500" style="width: ${p}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3 no-print">
+              <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow flex items-center gap-2">
+                <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
+                Imprimir / Desar PDF dels resultats
+              </button>
+              <button onclick="openResetModal()" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center gap-2">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                Tornar a fer el repàs des de zero
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. GESTIÓ DEL MODAL DE REINICI I ARRANJADA INICIAL
+    // =========================================================================
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      b4UserSelections = {};
+      localStorage.removeItem('perevives_energia_2eso_v1');
+      closeResetModal();
+      updateHeaderScore();
+      renderNavTabs();
+      renderCurrentView();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderScore();
+      renderNavTabs();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
