@@ -1951,6 +1951,27 @@
   }
   errorMsg.style.display = 'none';
 
+  // Llegeix els punts directament del marcador de la pantalla
+  const elPunts = document.getElementById('total-score') || document.querySelector('[id*="score"]');
+  const puntsActuals = elPunts ? parseInt(elPunts.textContent) || 0 : 0;
+  const puntsMaxims = 330;
+  const notaSobre10 = ((puntsActuals / puntsMaxims) * 10).toFixed(1).replace('.', ',');
+  const textNota = `${notaSobre10} / 10 (${puntsActuals}/${puntsMaxims} pts)`;
+
+  // Enllaç al teu Google Form amb els camps preomplerts
+  const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfNsFY_Re81FQxXa78fgv-aSs1GwbBNA464BeR2RqsmyHRX_A/viewform";
+  const params = new URLSearchParams({
+    "usp": "pp_url",
+    "entry.89652156": nom,
+    "entry.2130038618": cognoms,
+    "entry.1809745460": grup,
+    "entry.325768076": textNota
+  });
+
+  window.open(`${baseUrl}?${params.toString()}`, '_blank');
+}
+  errorMsg.style.display = 'none';
+
   // Calcula la puntuació total actual (suma dels punts de cada bloc)
   const puntsActuals = Object.values(scores).reduce((acc, val) => acc + val, 0);
   const puntsMaxims = 330;
