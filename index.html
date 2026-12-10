@@ -1940,55 +1940,37 @@
       renderCurrentView();
     });
   function enviarAGoogleForm() {
-  const nom = document.getElementById('alumne-nom').value.trim();
-  const cognoms = document.getElementById('alumne-cognoms').value.trim();
-  const grup = document.getElementById('alumne-grup').value;
-  const errorMsg = document.getElementById('error-formulari');
+      const nom = document.getElementById('alumne-nom').value.trim();
+      const cognoms = document.getElementById('alumne-cognoms').value.trim();
+      const grup = document.getElementById('alumne-grup').value;
+      const errorMsg = document.getElementById('error-formulari');
 
-  if (!nom || !cognoms || !grup) {
-    errorMsg.style.display = 'block';
-    return;
-  }
-  errorMsg.style.display = 'none';
+      if (!nom || !cognoms || !grup) {
+        errorMsg.style.display = 'block';
+        return;
+      }
+      errorMsg.style.display = 'none';
 
-  // Llegeix els punts directament del marcador de la pantalla
-  const elPunts = document.getElementById('total-score') || document.querySelector('[id*="score"]');
-  const puntsActuals = elPunts ? parseInt(elPunts.textContent) || 0 : 0;
-  const puntsMaxims = 330;
-  const notaSobre10 = ((puntsActuals / puntsMaxims) * 10).toFixed(1).replace('.', ',');
-  const textNota = `${notaSobre10} / 10 (${puntsActuals}/${puntsMaxims} pts)`;
+      // Calcula la nota real amb la funció pròpia de la web
+      const { total, maxTotal } = calculateScores();
+      const notaSobre10 = ((total / maxTotal) * 10).toFixed(1).replace('.', ',');
+      const textNota = `${notaSobre10} / 10 (${total}/${maxTotal} pts)`;
 
-  // Enllaç al teu Google Form amb els camps preomplerts
-  const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfNsFY_Re81FQxXa78fgv-aSs1GwbBNA464BeR2RqsmyHRX_A/viewform";
-  const params = new URLSearchParams({
-    "usp": "pp_url",
-    "entry.89652156": nom,
-    "entry.2130038618": cognoms,
-    "entry.1809745460": grup,
-    "entry.325768076": textNota
-  });
+      // Enllaç al teu Google Form amb els camps preomplerts
+      const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfNsFY_Re81FQxXa78fgv-aSs1GwbBNA464BeR2RqsmyHRX_A/viewform";
+      const params = new URLSearchParams({
+        "usp": "pp_url",
+        "entry.89652156": nom,
+        "entry.2130038618": cognoms,
+        "entry.1809745460": grup,
+        "entry.325768076": textNota
+      });
 
-  window.open(`${baseUrl}?${params.toString()}`, '_blank');
-}
-  errorMsg.style.display = 'none';
-
-  // Calcula la puntuació total actual (suma dels punts de cada bloc)
-  const puntsActuals = Object.values(scores).reduce((acc, val) => acc + val, 0);
-  const puntsMaxims = 330;
-  const notaSobre10 = ((puntsActuals / puntsMaxims) * 10).toFixed(1).replace('.', ',');
-  const textNota = `${notaSobre10} / 10 (${puntsActuals}/${puntsMaxims} pts)`;
-
-  // Enllaç al teu Google Form amb els camps preomplerts
-  const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfNsFY_Re81FQxXa78fgv-aSs1GwbBNA464BeR2RqsmyHRX_A/viewform";
-  const params = new URLSearchParams({
-    "usp": "pp_url",
-    "entry.89652156": nom,
-    "entry.2130038618": cognoms,
-    "entry.1809745460": grup,
-    "entry.325768076": textNota
-  });
-
-  window.open(`${baseUrl}?${params.toString()}`, '_blank');
+      window.open(`${baseUrl}?${params.toString()}`, '_blank');
+    }
+  </script>
+</body>
+</html>
 }
   </script>
 </body>
